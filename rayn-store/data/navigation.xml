@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<navigation>
+  <item href="?page=home">Главная</item>
+  <item href="?page=catalog">Каталог</item>
+  <item href="?page=lookbook">Lookbook</item>
+  <item href="?page=about">О бренде</item>
+</navigation>

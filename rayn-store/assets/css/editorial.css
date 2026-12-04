@@ -1,0 +1,220 @@
+.catalog-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.campaign .tiles a {
+  justify-content: space-between;
+  gap: 10px;
+}
+.tile-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(24px, 3.2vw, 45px);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: clamp(15px, 2vw, 27px);
+  line-height: 1;
+}
+.tiles a:hover .tile-arrow, .tiles a:focus-visible .tile-arrow { color: #141414; background: #fff; }
+
+.home-editorial { grid-template-columns: 29% minmax(0, 1fr); }
+.home-collections { background: linear-gradient(130deg, #d9d7d9, #eeecee); }
+.home-looks { background: linear-gradient(130deg, #eeecee, #d8d6d9); }
+
+.photo-stage {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: var(--sheet-ratio);
+}
+
+.stage-card {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  background-image: var(--sheet);
+  background-repeat: no-repeat;
+  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position:
+    calc(100% * var(--x) / max(1, 100 - var(--w)))
+    calc(100% * var(--y) / max(1, 100 - var(--h)));
+  transition: filter .2s, transform .2s;
+}
+
+.stage-card:hover, .stage-card:focus-visible, .stage-card:target {
+  z-index: 1;
+  filter: brightness(1.13) contrast(1.025);
+  transform: translateY(-4px);
+}
+
+.stage-card:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+.collection-stage { --sheet: url("../frames/collections.webp"); --sheet-ratio: 936 / 353; }
+.looks-stage { --sheet: url("../frames/looks.webp"); --sheet-ratio: 754 / 372; }
+.looks-stage::before {
+  content: "";
+  position: absolute;
+  inset: auto -5vw 0 0;
+  height: 55%;
+  background: url("../frames/chrome.webp") bottom right / 100% auto no-repeat;
+  mix-blend-mode: darken;
+  opacity: .8;
+}
+
+.lookbook-page .site-header {
+  position: absolute;
+  width: 100%;
+  background: transparent;
+}
+
+.lookbook-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(540px, 54.45vw, 840px);
+  padding: clamp(145px, 16vw, 258px) 7% 108px 20.45%;
+  background: radial-gradient(ellipse at 42% 42%, #f1eff1 0, #e1dfe2 39%, #d2d0d3 100%);
+}
+
+.lookbook-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 38% -3% -9%;
+  background: url("../frames/book-line.webp") left bottom / 100% 100% no-repeat;
+  transform: skewY(7deg);
+  mix-blend-mode: darken;
+  mask-image: linear-gradient(to bottom, transparent, black 15%);
+  pointer-events: none;
+}
+
+.lookbook-hero .lookbook-intro h1 {
+  margin-bottom: .28em;
+  font-size: clamp(58px, 6.4vw, 96px);
+}
+.lookbook-intro p { margin: 0; font-size: clamp(17px, 1.65vw, 24px); font-weight: 600; }
+.lookbook-next { display: inline-flex; align-items: center; gap: .6em; font-weight: 700; }
+.lookbook-next span { font-size: 1.8em; line-height: 1; }
+.lookbook-next:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lookbook-hero > .lookbook-next { position: absolute; bottom: 6%; left: 5.3%; }
+.lookbook-page-index { position: absolute; right: 4.8%; bottom: 5.8%; font-weight: 700; }
+
+.lookbook-motion, .lookbook-gallery {
+  position: relative;
+  padding: 6% 3.5% 7% 5.3%;
+  background: radial-gradient(ellipse at 80% 47%, #eeecee, #dedbdf);
+}
+.lookbook-motion {
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  align-items: center;
+  gap: 2%;
+}
+.lookbook-kicker, .lookbook-story p:not(.lookbook-kicker) { font-family: var(--serif); }
+.lookbook-kicker { margin: 0 0 clamp(28px, 6vw, 90px); }
+.lookbook-story p:not(.lookbook-kicker) { max-width: 32ch; margin: 0 0 clamp(24px, 5vw, 72px); font-size: clamp(15px, 1.55vw, 22px); }
+.lookbook-motion .lookbook-story h2 { font-size: clamp(34px, 5.4vw, 80px); }
+.lookbook-gallery { padding-inline: 5.8%; }
+.lookbook-gallery h2 { font-size: clamp(25px, 3vw, 45px); }
+.lookbook-gallery .lookbook-page-index { bottom: auto; top: 6%; }
+.motion-stage { --sheet: url("../frames/motion.webp"); --sheet-ratio: 859 / 636; }
+.gallery-stage { --sheet: url("../frames/outfits.webp"); --sheet-ratio: 1231 / 559; }
+
+@media (max-width: 650px) {
+  .campaign .tiles a { gap: 3px; padding: 7px; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  .tile-arrow { align-self: flex-end; width: 20px; font-size: 13px; }
+  .home-editorial { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .home-collections .photo-stage { margin-inline: -1%; }
+  .lookbook-hero { min-height: 430px; padding: 125px 6% 95px 13%; }
+  .lookbook-hero::before { inset: 43% 0 0; background-size: 136% 100%; transform: none; }
+  .lookbook-hero .lookbook-intro h1 { font-size: clamp(47px, 12vw, 65px); }
+  .lookbook-intro { position: relative; z-index: 1; text-shadow: 0 1px 5px #eeecef; }
+  .lookbook-hero > .lookbook-next { left: 6%; }
+  .lookbook-motion, .lookbook-gallery { padding: 28px 5% 52px; }
+  .lookbook-motion { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lookbook-kicker { margin-bottom: 15px; }
+  .lookbook-story p:not(.lookbook-kicker) { margin-bottom: 18px; }
+  .lookbook-gallery .lookbook-page-index { top: 32px; }
+  .lookbook-motion .lookbook-page-index { bottom: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-card { transition: none; }
+}
+
+.collection-hoodie {
+  --x: 1.923;
+  --y: 6.799;
+  --w: 39.530;
+  --h: 85.836;
+  clip-path: polygon(0.0% 91.4%, 19.7% 25.7%, 22.2% 21.1%, 26.8% 18.2%, 92.7% 0.0%, 96.8% 0.7%, 99.5% 4.0%, 100.0% 8.9%, 80.8% 84.5%, 78.4% 87.8%, 74.1% 91.1%, 6.5% 100.0%, 2.7% 99.3%, 0.3% 96.0%);
+}
+.collection-shirt {
+  --x: 35.256;
+  --y: 18.414;
+  --w: 31.838;
+  --h: 77.054;
+  clip-path: polygon(0.0% 85.3%, 19.1% 13.6%, 23.2% 6.2%, 30.5% 1.5%, 36.6% 0.0%, 92.6% 11.0%, 99.3% 14.7%, 100.0% 19.5%, 82.6% 90.8%, 79.5% 96.0%, 75.2% 98.9%, 68.8% 100.0%, 6.0% 94.5%, 1.3% 92.6%);
+}
+.collection-pants {
+  --x: 63.034;
+  --y: 7.649;
+  --w: 34.829;
+  --h: 83.569;
+  clip-path: polygon(0.0% 90.8%, 16.9% 23.1%, 19.9% 16.9%, 27.0% 11.9%, 92.0% 0.0%, 96.6% 0.7%, 99.1% 4.1%, 99.7% 9.2%, 82.8% 83.7%, 80.1% 88.8%, 75.5% 92.9%, 7.7% 100.0%, 2.8% 99.7%, 0.6% 96.3%);
+}
+
+.look-portrait {
+  --x: 0.928;
+  --y: 4.301;
+  --w: 34.483;
+  --h: 91.129;
+  clip-path: polygon(0.0% 92.3%, 11.5% 29.2%, 13.8% 21.5%, 20.4% 15.6%, 91.5% 0.3%, 96.9% 0.6%, 100.0% 4.1%, 100.0% 7.7%, 88.5% 79.4%, 85.8% 84.1%, 79.6% 88.2%, 13.5% 98.8%, 6.5% 100.0%, 2.3% 97.9%);
+}
+.look-detail {
+  --x: 31.830;
+  --y: 4.570;
+  --w: 34.483;
+  --h: 90.591;
+  clip-path: polygon(0.0% 91.1%, 11.9% 30.0%, 14.6% 22.8%, 20.4% 16.0%, 90.8% 0.3%, 95.8% 0.9%, 99.2% 3.9%, 100.0% 7.7%, 88.5% 79.8%, 85.8% 84.3%, 78.8% 88.7%, 11.9% 99.7%, 6.2% 99.7%, 1.9% 97.3%);
+}
+.look-silhouette {
+  --x: 63.395;
+  --y: 4.301;
+  --w: 33.289;
+  --h: 91.935;
+  clip-path: polygon(0.0% 91.5%, 10.0% 28.9%, 13.5% 21.9%, 19.5% 16.7%, 91.2% 0.3%, 95.6% 0.6%, 98.8% 3.5%, 100.0% 7.0%, 88.4% 79.2%, 86.9% 84.2%, 80.9% 87.7%, 10.4% 99.4%, 5.2% 99.7%, 2.0% 97.7%);
+}
+
+.motion-close {
+  --x: 0.233;
+  --y: 0.157;
+  --w: 57.509;
+  --h: 99.686;
+}
+.motion-full {
+  --x: 57.858;
+  --y: 6.289;
+  --w: 41.909;
+  --h: 87.579;
+}
+
+.gallery-portrait {
+  --x: 0.325;
+  --y: 0.358;
+  --w: 31.438;
+  --h: 99.642;
+}
+.gallery-star {
+  --x: 33.550;
+  --y: 0.358;
+  --w: 31.113;
+  --h: 99.642;
+}
+.gallery-detail {
+  --x: 66.450;
+  --y: 0.358;
+  --w: 33.550;
+  --h: 99.642;
+}

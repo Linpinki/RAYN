@@ -1,0 +1,186 @@
+[
+  {
+    "id": 1,
+    "name": "Худи Basic",
+    "category": "clothing",
+    "price": 6900,
+    "image": "item-1-1.webp",
+    "tag": "",
+    "description": "Худи Basic из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Худи Logo",
+    "category": "clothing",
+    "price": 7500,
+    "image": "item-2-1.webp",
+    "tag": "",
+    "description": "Худи Logo из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Свитшот Classic",
+    "category": "clothing",
+    "price": 5900,
+    "image": "item-3-1.webp",
+    "tag": "",
+    "description": "Свитшот Classic из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Футболка Esen",
+    "category": "clothing",
+    "price": 3200,
+    "image": "item-4-1.webp",
+    "tag": "",
+    "description": "Футболка Esen из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Брюки Loose",
+    "category": "clothing",
+    "price": 6500,
+    "image": "item-5-1.webp",
+    "tag": "",
+    "description": "Брюки Loose из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Худи milk",
+    "category": "clothing",
+    "price": 7900,
+    "image": "item-6-1.webp",
+    "tag": "",
+    "description": "Худи milk из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Пуховик Over",
+    "category": "clothing",
+    "price": 14900,
+    "image": "item-7-1.webp",
+    "tag": "",
+    "description": "Пуховик Over из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Шапка Logo",
+    "category": "accessories",
+    "price": 2400,
+    "image": "item-8-1.webp",
+    "tag": "",
+    "description": "Шапка Logo из коллекции RAYN.",
+    "sizes": [
+      "ONE SIZE"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Сумка Tote",
+    "category": "accessories",
+    "price": 3600,
+    "image": "item-9-1.webp",
+    "tag": "",
+    "description": "Сумка Tote из коллекции RAYN.",
+    "sizes": [
+      "ONE SIZE"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Кепка Classic",
+    "category": "accessories",
+    "price": 2900,
+    "image": "item-10-1.webp",
+    "tag": "",
+    "description": "Кепка Classic из коллекции RAYN.",
+    "sizes": [
+      "ONE SIZE"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Шапка Rib",
+    "category": "accessories",
+    "price": 2400,
+    "image": "item-11-1.webp",
+    "tag": "",
+    "description": "Шапка Rib из коллекции RAYN.",
+    "sizes": [
+      "ONE SIZE"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Лонг Star",
+    "category": "clothing",
+    "price": 4900,
+    "image": "item-12-1.webp",
+    "tag": "",
+    "description": "Лонг Star из коллекции RAYN.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  }
+]

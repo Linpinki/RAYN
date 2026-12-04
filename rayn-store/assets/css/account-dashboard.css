@@ -1,0 +1,143 @@
+.dashboard-page {
+  --surface: #f0eef1;
+  background: var(--surface);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(175px, 22%) minmax(0, 1fr);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 58px) 5.85% clamp(40px, 5vw, 72px);
+  gap: clamp(24px, 4vw, 58px);
+  align-items: start;
+}
+
+.dashboard-sidebar {
+  padding: clamp(14px, 2vw, 28px);
+  border-radius: 17px;
+  background: #e6e3e7;
+}
+
+.dashboard-avatar {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(112px, 72%);
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #d3cfd5;
+  color: #242025;
+  font: 600 clamp(28px, 4.5vw, 56px)/1 var(--sans);
+}
+
+.dashboard-name {
+  text-align: center;
+  margin: 0 0 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-sidebar nav { display: grid; gap: 5px; }
+
+.dashboard-sidebar a, .dashboard-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.dashboard-sidebar button { width: 100%; margin-top: 5px; border: 0; background: transparent; }
+.dashboard-sidebar a:hover, .dashboard-sidebar button:hover { color: #111; background: #d8d4da; }
+.dashboard-sidebar .rayn-icon { font-size: 19px; }
+
+.dashboard-content {
+  min-width: 0;
+  background: url("../products/metallic-ornament.png") top right / clamp(90px, 23%, 255px) auto no-repeat;
+  background-blend-mode: multiply;
+}
+
+.dashboard-content h1 {
+  margin: 0 0 34px;
+  padding-right: 21%;
+  font-size: clamp(27px, 4.1vw, 56px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.dashboard-content h2 {
+  margin: 0 0 15px;
+  font-size: clamp(21px, 2.45vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.dashboard-content section + section { margin-top: 30px; }
+
+.dashboard-empty, .dashboard-order, .dashboard-profile {
+  border: 1px solid #d5d1d6;
+  border-radius: 13px;
+}
+
+.dashboard-empty { padding: 15px; margin: 0; grid-column: 1 / -1; }
+.dashboard-empty a { text-decoration: underline; text-underline-offset: 3px; }
+
+.dashboard-orders { display: grid; gap: 10px; }
+.dashboard-order summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) auto auto auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 15px;
+  cursor: pointer;
+}
+.dashboard-order summary::-webkit-details-marker { display: none; }
+.dashboard-order summary > strong:first-child { overflow-wrap: anywhere; }
+.dashboard-order[open] summary .rayn-icon { transform: rotate(180deg); }
+.dashboard-order-status { border-radius: 30px; padding: 4px 11px; background: #ddd9df; }
+.dashboard-order ul { margin: 0; padding: 0 15px 12px 35px; }
+
+.dashboard-favorites { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dashboard-favorites .product-visual { border-radius: 11px; }
+.dashboard-favorites .product-meta { display: grid; gap: 2px; margin: 7px 0; font-size: 13px; }
+.dashboard-favorites .product-name { font: inherit; font-weight: 700; }
+.dashboard-favorites .favorite-control { background: #f0eef1; }
+.dashboard-profile { margin: 0; overflow-wrap: anywhere; padding: 14px; }
+.dashboard-profile > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
+.dashboard-profile > div + div { margin-top: 6px; }
+.dashboard-profile dd { margin: 0; }
+
+@media (max-width: 810px) {
+  .dashboard-favorites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-order summary { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .dashboard-order summary time, .dashboard-order-status { grid-row: 2; justify-self: start; }
+}
+
+@media (max-width: 650px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); padding-inline: 5%; gap: 20px; }
+  .dashboard-sidebar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .dashboard-avatar { width: 38px; margin: 0; font-size: 20px; }
+  .dashboard-name { margin: 0; text-align: left; }
+  .dashboard-sidebar nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0; }
+  .dashboard-sidebar a, .dashboard-sidebar button { padding: 7px 8px; }
+  .dashboard-sidebar button { margin: 0; }
+  .dashboard-content h1 { margin-bottom: 25px; padding-right: 90px; }
+}
+
+@media (max-width: 340px) {
+  .dashboard-order summary { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .dashboard-order summary .rayn-icon { display: none; }
+}
+
+.dashboard-menu {
+  border: 1px solid #a9a4ac;
+  border-radius: 13px;
+  padding: 5px;
+}
+
+@media (max-width: 650px) {
+  .dashboard-menu { flex: 1 1 100%; }
+}
