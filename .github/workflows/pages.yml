@@ -1,0 +1,39 @@
+name: Публикация витрины RAYN
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: rayn-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: PHP и SQLite
+        run: |
+          php -v
+          if ! php -m | grep -q '^pdo_sqlite$'; then
+            sudo apt-get update
+            sudo apt-get install -y php-cli php-sqlite3 php-mbstring php-xml
+          fi
+      - name: Экспорт витрины
+        run: |
+          php start.php 8086 > "$RUNNER_TEMP/rayn-php.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 scripts/build-pages.py http://127.0.0.1:8086 "$RUNNER_TEMP/rayn-preview"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/rayn-preview
+      - uses: actions/deploy-pages@v4
+        id: deployment
