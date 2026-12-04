@@ -41,6 +41,18 @@ CREATE TABLE IF NOT EXISTS shop_orders (
     member_id INTEGER REFERENCES members(id) ON DELETE SET NULL,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS site_content (
+    slug TEXT PRIMARY KEY,
+    body TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS site_admins (
+    member_id INTEGER PRIMARY KEY REFERENCES members(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS site_activity (
+    day TEXT PRIMARY KEY,
+    visits INTEGER NOT NULL,
+    views INTEGER NOT NULL
+);
 SQL);
 
 $columns = $db->query('PRAGMA table_info(shop_orders)')->fetchAll();

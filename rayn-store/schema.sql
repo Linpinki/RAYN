@@ -64,3 +64,17 @@ SET @rayn_order_migration = IF(
 PREPARE rayn_add_order_member FROM @rayn_order_migration;
 EXECUTE rayn_add_order_member;
 DEALLOCATE PREPARE rayn_add_order_member;
+
+CREATE TABLE IF NOT EXISTS site_content (
+    slug VARCHAR(24) PRIMARY KEY,
+    body TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS site_admins (
+    member_id INT UNSIGNED PRIMARY KEY,
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS site_activity (
+    day DATE PRIMARY KEY,
+    visits INT UNSIGNED NOT NULL,
+    views INT UNSIGNED NOT NULL
+);

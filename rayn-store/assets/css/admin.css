@@ -1,0 +1,10 @@
+.admin-page { max-width: 1160px; margin: 0 auto; padding: 2rem 5% 4rem; }
+.admin-page h1 { margin-bottom: 1.6rem; }
+.admin-page h2 { font-size: 1.45rem; margin-bottom: 1rem; }
+.admin-page section + section { margin-top: 1.8rem; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1rem; }
+.admin-panel { border: 1px solid #d5d1d6; border-radius: 14px; padding: 1rem; min-width: 0; }
+.admin-grid .admin-panel { display: grid; gap: .75rem; align-items: start; }
+.admin-panel label { font-weight: 700; }
+.admin-panel textarea { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #a9a4ac; border-radius: 8px; background: #faf8fa; }
+.admin-grid button { justify-self: start; }

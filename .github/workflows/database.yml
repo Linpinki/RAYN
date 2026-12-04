@@ -1,0 +1,54 @@
+name: Проверка RAYN
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: rayn-test-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP и расширения
+        run: |
+          php -v
+          if ! php -m | grep -q '^pdo_mysql$'; then
+            sudo apt-get update
+            sudo apt-get install -y php-cli php-mysql php-mbstring php-xml
+          fi
+          php -m | grep -E '^PDO$|^pdo_mysql$|^mbstring$'
+      - name: Импорт схемы и проверка приложения
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+          RAYN_DB_PORT: ${{ job.services.mysql.ports[3306] }}
+          RAYN_DB_PASS: rayn-test-only
+        run: |
+          set -euo pipefail
+          mysql_test() {
+            docker exec -i -e MYSQL_PWD="$RAYN_DB_PASS" "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 "$@"
+          }
+          mysql_test < rayn-store/schema.sql
+          mkdir -p "$RUNNER_TEMP/rayn-sessions"
+          RAYN_SESSION_DIR="$RUNNER_TEMP/rayn-sessions" php -S 127.0.0.1:8086 -t rayn-store > "$RUNNER_TEMP/rayn-php.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 scripts/check-storefront.py
+          mysql_test -e 'CREATE DATABASE rayn_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
+          docker exec -i -e MYSQL_PWD="$RAYN_DB_PASS" "$MYSQL_CONTAINER" mysqldump -uroot --no-tablespaces --set-gtid-purged=OFF rayn_store > "$RUNNER_TEMP/rayn_mysql_backup.sql"
+          mysql_test rayn_restore < "$RUNNER_TEMP/rayn_mysql_backup.sql"
+          query='SELECT (SELECT COUNT(*) FROM products),(SELECT COUNT(*) FROM members),(SELECT COUNT(*) FROM shop_orders),(SELECT SUM(total) FROM shop_orders);'
+          source=$(mysql_test -N rayn_store -e "$query")
+          restored=$(mysql_test -N rayn_restore -e "$query")
+          test "$source" = "$restored"
+          test "$restored" = $'12\t1\t1\t6900'
+          printf 'Дамп rayn_mysql_backup.sql восстановлен. Товары, пользователи, заказы, сумма: %s\n' "$restored"

@@ -1,5 +1,6 @@
 <?php
 require __DIR__.'/navigation.php';
+require_once __DIR__.'/site-management.php';
 
 $page = 'account';
 $cartCount = array_sum(array_column($_SESSION['cart'] ?? [], 'quantity'));
@@ -45,6 +46,7 @@ $escape = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOT
         <a href="#profile"><?= raynIcon('user') ?>Мой профиль</a>
         <a href="#my-orders"><?= raynIcon('bag') ?>Мои заказы</a>
         <a href="#my-favorites"><?= raynIcon('heart') ?>Избранное</a>
+        <?php if (memberCanManage()): ?><a href="admin.php"><?= raynIcon('lock') ?>Управление сайтом</a><?php endif ?>
       </nav>
       <form method="post" action="<?= $accountUrl ?>">
         <input type="hidden" name="csrf" value="<?= $escape($_SESSION['csrf']) ?>">

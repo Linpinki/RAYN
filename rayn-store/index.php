@@ -3,6 +3,9 @@ declare(strict_types=1);
 require_once __DIR__.'/includes/session.php';
 require_once __DIR__.'/includes/icons.php';
 require_once __DIR__.'/includes/catalog.php';
+require_once __DIR__.'/includes/site-management.php';
+$page = $_GET['page'] ?? 'home';
+if (is_string($page)) trackStorefrontView($page);
 
 require_once __DIR__ . '/includes/navigation.php';
 $cartCount = array_sum(array_column($_SESSION['cart'] ?? [], 'quantity'));
@@ -25,7 +28,6 @@ $cartCount = array_sum(array_column($_SESSION['cart'] ?? [], 'quantity'));
   <link href="assets/css/editorial.css" rel="stylesheet">
 </head>
 <?php
-$page = $_GET['page'] ?? 'home';
 $product = null;
 if ($page === 'product') {
     foreach (catalog() as $entry) {

@@ -10,7 +10,7 @@
   <div class="lookbook-story">
     <p class="lookbook-kicker">LookBook</p>
     <h2 id="lookbook-motion-title">Силуэты<br>в движении</h2>
-    <p>Базовые формы, расслабленный крой и внимание к деталям.</p>
+    <p><?= htmlspecialchars(sectionText('lookbook'), ENT_QUOTES, 'UTF-8') ?></p>
     <a class="lookbook-next" href="#lookbook-portraits"><span aria-hidden="true">⟶</span> Смотреть образы</a>
   </div>
   <div class="photo-stage motion-stage" role="group" aria-label="Силуэты коллекции">

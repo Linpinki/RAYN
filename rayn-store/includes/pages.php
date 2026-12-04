@@ -16,7 +16,7 @@
 <?php elseif ($page === 'lookbook'): ?>
 <?php require __DIR__.'/lookbook.php'; ?>
 <?php elseif ($page === 'about'): ?>
-<section class="spread"><div><h1>О бренде</h1><p>RAYN — российский бренд в стиле современного минимализма. Мы создаём базовые и акцентные вещи, которые остаются актуальными вне времени и трендов.</p></div><img src="assets/frames/brand.webp" alt="Модели в одежде RAYN"></section><section class="principles"><div><h2>Философия</h2>Простые формы, чистые силуэты и внимание к деталям.</div><div><h2>Качество</h2>Плотные материалы, продуманный крой и долговечность.</div><div><h2>Для своих</h2>Для тех, кто ценит комфорт и свободу самовыражения.</div></section>
+<section class="spread"><div><h1>О бренде</h1><p><?= htmlspecialchars(sectionText('about'), ENT_QUOTES, 'UTF-8') ?></p></div><img src="assets/frames/brand.webp" alt="Модели в одежде RAYN"></section><section class="principles"><div><h2>Философия</h2>Простые формы, чистые силуэты и внимание к деталям.</div><div><h2>Качество</h2>Плотные материалы, продуманный крой и долговечность.</div><div><h2>Для своих</h2>Для тех, кто ценит комфорт и свободу самовыражения.</div></section>
 <?php elseif ($page === 'product' && $product): ?>
 <?php require __DIR__.'/product-card.php'; ?>
 <?php elseif ($page === 'cart'): ?>
